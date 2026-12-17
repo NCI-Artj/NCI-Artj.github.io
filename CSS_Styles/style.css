@@ -1,4 +1,4 @@
-/* WK 8 - Weekly Labs Challenge
+/* WK 9 - Weekly Labs Challenge
 
 REMEMBER; ORDER IS PRIORITY, PLACE MEDIA QUERY AFTER MAIN GENERIC SELECTOR.
 */
@@ -22,10 +22,10 @@ body {
 }
 
 h1 {
+
 	background: white;
 	text-align: center;
 	width: 100%;
-
 }
 
 #ScoresAndChoice {
@@ -35,7 +35,24 @@ h1 {
 	gap: 2%
 }
 
+#PlayerLives {
+
+	text-align: center;
+	width: 100%;
+}
+
 #GameResultMessage {
 
 	background-color: white;
+}
+
+
+#BottlesOfBeerContainer {
+
+	width: 100%;
+	margin-left: 0px;
+	margin-right: 0px;
+	margin-top: 5%;
+
+	text-align: center;
 }
