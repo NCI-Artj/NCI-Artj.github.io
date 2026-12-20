@@ -1,23 +1,34 @@
-// WK 9 - Weekly Labs Challenge
+// WK 10 - Weekly Labs Challenge
 
 const PCScore = document.getElementById("PCScore");
 const PlayerScore = document.getElementById("PlayerScore");
 const PlayerLives = document.getElementById("PlayerLives");
+const PlayerNumberGuessScore = document.getElementById("PlayerNumberGuessScore");
 
 const RockButton = document.getElementById("RockButton");
 const PaperButton = document.getElementById("PaperButton");
 const ScissorsButton = document.getElementById("ScissorsButton");
 const Print99BottlesOfBeerButton = document.getElementById("Print99BottlesOfBeerButton");
+const PlayerNumberGuessButton = document.getElementById("PlayerNumberGuessButton");
 
 const GameResultMessage = document.getElementById("GameResultMessage");
-const BottlesOfBeerLyrics = document.getElementById("BottlesOfBeerLyrics");
+const BottlesOfBeerLyrics = document.getElementById("BottlesOfBeerLyrics"); 
+const PCRandomNumbersList = document.getElementById("PCRandomNumbersList");
+const PCRandomNumbersListCorrectGuessCountDisplay = document.getElementById("PCRandomNumbersListCorrectGuessCountDisplay");
+
+const PlayerNumberGuess = document.getElementById("PlayerNumberGuess");
 
 GameResultMessage.hidden = true;
 BottlesOfBeerLyrics.hidden = true;
+PCRandomNumbersList.hidden = true;
+PCRandomNumbersListCorrectGuessCountDisplay.hidden = true;
 
 let PCScoreUpdate = (0);
 let PlayerScoreUpdate = (0);
 let PlayerLivesUpdate = (3);
+
+let PlayerNumberGuessScoreCount = (0);
+let PCRandomNumbers=[]; 
 
 RockButton.addEventListener("click", function(event) {
 
@@ -180,4 +191,41 @@ Print99BottlesOfBeerButton.addEventListener("click", function(event) {
 
 });
 
-// 99 bottles of beer on the wall, 99 bottles of beer. Take one down and pass it around, 98 bottles of beer on the wall
+
+//Random Number Guesser
+
+PlayerNumberGuessButton.addEventListener("click", function(event) {
+
+    event.preventDefault();
+    let PlayerNumberGuessInput = PlayerNumberGuess.value;
+    let PCRandomNumbersListCorrectGuessCount = 0;
+
+    PCRandomNumbersList.hidden = false;
+    PCRandomNumbersList.innerHTML = "";
+
+    PCRandomNumbersListCorrectGuessCountDisplay.hidden = false;
+    PCRandomNumbersListCorrectGuessCountDisplay.innerHTML = "";
+
+    let PCRandomNumbers=[];
+    for (let i=0; i<5; i++) {
+
+       PCRandomNumbers[i] = (Math.floor(Math.random() * 10))+1;
+ 
+       PCRandomNumbersList.innerHTML += ("Random Number "+(i+1)+" is: "+PCRandomNumbers[i]+"</br>");
+
+       if (PlayerNumberGuessInput == PCRandomNumbers[i]) {
+
+        PCRandomNumbersListCorrectGuessCount += (1);
+        PCRandomNumbersListCorrectGuessCountDisplay.innerHTML = ("Your guessed number appeared "+PCRandomNumbersListCorrectGuessCount+" times!");
+        
+       }
+       else {
+
+        PCRandomNumbersListCorrectGuessCountDisplay.innerHTML = ("Your guessed number appeared "+PCRandomNumbersListCorrectGuessCount+" times!"); 
+       }
+    }
+
+    PlayerNumberGuessScoreCount += PCRandomNumbersListCorrectGuessCount;
+    PlayerNumberGuessScore.innerHTML = ("Player Score: "+PlayerNumberGuessScoreCount);
+
+});
